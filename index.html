@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcas Insurgentes Bain × Coco Rock — Estudo Estratégico de Go-to-Market</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --verde:#91A93E; --verde-esc:#6E832E; --verde-cl:#C3D17A;
+    --cafe:#5B3A29; --cacau:#7B4B2A; --gengibre:#D99A4E;
+    --bain:#CC0000; --tinta:#1d2412; --cinza:#5a6552; --linha:#e7ead9;
+    --bg:#f7f8f2; --card:#ffffff; --sombra:0 4px 22px rgba(40,50,20,.07);
+    --func:#3B7DB5; --emo:#C0497B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  a{color:var(--verde-esc)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  nav .wrap{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto}
+  nav .brand{font-weight:800;color:var(--verde-esc);white-space:nowrap;margin-right:10px;letter-spacing:.3px}
+  nav a{font-size:13px;color:var(--cinza);text-decoration:none;padding:7px 11px;border-radius:20px;white-space:nowrap;font-weight:600}
+  nav a:hover{background:var(--verde-cl);color:var(--tinta)}
+
+  /* HERO */
+  header.hero{background:linear-gradient(135deg,#1d2412 0%,#3a4a23 55%,var(--verde-esc) 100%);color:#fff;padding:64px 0 54px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(145,169,62,.5),transparent 70%)}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--verde-cl);font-weight:700;margin-bottom:16px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--bain)}
+  header.hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;font-weight:800;max-width:880px;letter-spacing:-.5px}
+  header.hero p.sub{margin-top:18px;max-width:720px;font-size:17px;color:#e9efd9}
+  .hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:30px;font-size:13px;font-weight:600}
+
+  section{padding:54px 0;border-bottom:1px solid var(--linha)}
+  .klabel{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--bain);font-weight:800;margin-bottom:8px}
+  h2.sec{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.4px;margin-bottom:8px}
+  .lead{color:var(--cinza);font-size:16px;max-width:760px;margin-bottom:30px}
+
+  /* SCORECARDS */
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+  @media(max-width:560px){.g4{grid-template-columns:1fr}}
+  .stat{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:22px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+  .stat .big{font-size:38px;font-weight:800;color:var(--verde-esc);line-height:1}
+  .stat .big.red{color:var(--bain)}
+  .stat .lbl{font-size:13.5px;color:var(--cinza);margin-top:8px;font-weight:600}
+  .stat .src{font-size:11px;color:#9aa389;margin-top:10px}
+  .stat .bar{position:absolute;left:0;top:0;height:4px;width:100%;background:var(--verde)}
+  .stat .bar.red{background:var(--bain)}
+
+  .card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:24px;box-shadow:var(--sombra)}
+  .card h3{font-size:17px;margin-bottom:8px;font-weight:800}
+
+  /* TENDÊNCIAS axis */
+  .axis-head{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin:6px 4px 14px;text-transform:uppercase;letter-spacing:1px}
+  .axis-head .f{color:var(--func)} .axis-head .e{color:var(--emo)}
+  .trend-row{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  @media(max-width:980px){.trend-row{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.trend-row{grid-template-columns:1fr}}
+  .trend{border:1px solid var(--linha);border-radius:14px;padding:16px;background:var(--card);transition:.18s;cursor:default;position:relative}
+  .trend:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+  .trend .t-ico{font-size:22px}
+  .trend h4{font-size:14.5px;margin:8px 0 6px;font-weight:800}
+  .trend p{font-size:12.5px;color:var(--cinza)}
+  .trend.fit{border:2px solid var(--verde);background:linear-gradient(180deg,#f4f7e9,#fff)}
+  .trend.fit::after{content:"COCO ROCK";position:absolute;top:10px;right:10px;background:var(--verde);color:#fff;font-size:9px;font-weight:800;padding:3px 7px;border-radius:20px;letter-spacing:.5px}
+
+  /* PILAR tabs */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .tab{padding:12px 20px;border-radius:30px;border:1px solid var(--linha);background:#fff;cursor:pointer;font-weight:700;font-size:14px;color:var(--cinza);transition:.15s}
+  .tab.on{background:var(--bain);color:#fff;border-color:var(--bain)}
+  .panel{display:none} .panel.on{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  .pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){.pillar-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.pillar-grid{grid-template-columns:1fr}}
+  .mini{border:1px solid var(--linha);border-radius:14px;padding:18px;background:#fff}
+  .mini .n{font-size:12px;font-weight:800;color:var(--bain);text-transform:uppercase;letter-spacing:.6px}
+  .mini h4{font-size:15px;margin:6px 0 6px}
+  .mini p{font-size:13px;color:var(--cinza)}
+
+  /* GAP table */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--sombra)}
+  th,td{text-align:left;padding:14px 16px;font-size:13.5px;border-bottom:1px solid var(--linha);vertical-align:top}
+  th{background:var(--tinta);color:#fff;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  tr:last-child td{border-bottom:none}
+  td .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:20px}
+  .tag.ok{background:#e3f0cf;color:#48631f}
+  .tag.mid{background:#fdeccd;color:#a06414}
+  .tag.gap{background:#fbdada;color:#a31616}
+
+  /* PLAYS */
+  .play{border-left:4px solid var(--verde);background:#fff;border:1px solid var(--linha);border-left:4px solid var(--verde);border-radius:0 14px 14px 0;padding:20px 22px;box-shadow:var(--sombra)}
+  .play .h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .play .num{background:var(--verde);color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+  .play h4{font-size:16px;font-weight:800}
+  .play p{font-size:13.5px;color:var(--cinza);margin-bottom:8px}
+  .play .why{font-size:12.5px;background:#f4f7e9;border-radius:8px;padding:8px 12px;color:#4a5a2b}
+
+  /* ROADMAP */
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.road{grid-template-columns:1fr}}
+  .phase{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:22px;box-shadow:var(--sombra)}
+  .phase .when{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--verde-esc);display:inline-block;padding:5px 12px;border-radius:20px;margin-bottom:12px}
+  .phase ul{list-style:none;margin-top:6px}
+  .phase li{font-size:13px;padding:7px 0 7px 22px;position:relative;color:var(--tinta);border-top:1px dashed var(--linha)}
+  .phase li:first-child{border-top:none}
+  .phase li::before{content:"▸";position:absolute;left:0;color:var(--verde);font-weight:800}
+
+  .twocol{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+  @media(max-width:880px){.twocol{grid-template-columns:1fr}}
+  .note{font-size:12px;color:#9aa389;margin-top:14px;font-style:italic}
+  footer{padding:40px 0 60px;color:var(--cinza);font-size:13px}
+  .pill-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .pill-list span{background:#eef2e0;color:#566b2a;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:20px}
+  .callout{background:linear-gradient(135deg,#fff,#f4f7e9);border:1px solid var(--verde-cl);border-radius:16px;padding:22px 24px;box-shadow:var(--sombra)}
+  .callout b{color:var(--verde-esc)}
+
+  /* ===== ROBUSTEZ MOBILE ===== */
+  html,body{overflow-x:hidden;max-width:100%}
+  img,canvas,svg,video{max-width:100%;height:auto}
+  /* permite que itens de grid encolham abaixo do conteúdo (corrige overflow de canvas/tabela) */
+  .grid>*,.twocol>*,.road>*,.pillar-grid>*,.trend-row>*,.card,.stat,.play,.phase,.mini{min-width:0}
+  .card,.stat,.callout{overflow-wrap:break-word}
+  @media(max-width:680px){
+    .wrap{padding:0 16px}
+    section{padding:40px 0}
+    header.hero{padding:48px 0 40px}
+    nav .wrap{height:52px}
+    nav a{padding:9px 12px}                 /* alvo de toque maior */
+    .tab{padding:13px 18px}
+    /* tabela do diagnóstico: layout fixo + quebra para não vazar */
+    table{table-layout:fixed;width:100%}
+    th,td{padding:11px 10px;font-size:12.5px;overflow-wrap:anywhere;word-break:break-word}
+    th:nth-child(2),td:nth-child(2){width:46px;text-align:center}
+    th:nth-child(3),td:nth-child(3){width:74px}
+    .stat .big{font-size:32px}
+    .axis-head{font-size:11px}
+    .lead{font-size:15px}
+    .callout{padding:18px 16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== GATE DE SENHA ===== -->
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:linear-gradient(155deg,#1d2412 0%,#3a4a23 55%,#6E832E 100%);display:grid;place-items:center;padding:24px">
+  <div style="width:100%;max-width:400px;background:#fff;border-radius:20px;padding:36px 30px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center" id="gateCard">
+    <div style="font-size:40px;margin-bottom:6px">🥥</div>
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#CC0000;font-weight:800;margin-bottom:6px">Acesso restrito</div>
+    <h2 style="font-size:20px;font-weight:800;color:#1d2412;margin-bottom:6px">Estudo Bain × Coco Rock</h2>
+    <p style="font-size:13px;color:#5a6552;margin-bottom:20px">Esta publicação é confidencial. Informe a senha para acessar.</p>
+    <input id="gatePass" type="password" placeholder="Senha" autocomplete="off"
+      style="width:100%;padding:13px 16px;border:1.5px solid #e7ead9;border-radius:12px;font-size:15px;outline:none;margin-bottom:12px;text-align:center"
+      onkeydown="if(event.key==='Enter')gateTry()">
+    <button onclick="gateTry()"
+      style="width:100%;padding:13px;border:none;border-radius:12px;background:#91A93E;color:#fff;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.3px">Entrar</button>
+    <div id="gateErr" style="font-size:12.5px;color:#CC0000;font-weight:700;margin-top:12px;min-height:16px"></div>
+  </div>
+</div>
+<script>
+// SHA-256 puro (funciona em file:// onde crypto.subtle pode faltar)
+function sha256(a){function r(a,b){return a>>>b|a<<32-b}var b,c,d=Math.pow,e=d(2,32),f="",g=[],h=8*a.length,i=sha256.h=sha256.h||[],j=sha256.k=sha256.k||[],k=j.length,l={};for(b=2;k<64;b++)if(!l[b]){for(c=0;c<313;c+=b)l[c]=b;i[k]=d(b,.5)*e|0,j[k++]=d(b,1/3)*e|0}for(a+="\x80";a.length%64-56;)a+="\x00";for(b=0;b<a.length;b++){if(c=a.charCodeAt(b),c>>8)return;g[b>>2]|=c<<(3-b)%4*8}for(g[g.length]=h/e|0,g[g.length]=h,c=0;c<g.length;){var m=g.slice(c,c+=16),n=i;for(i=i.slice(0,8),b=0;b<64;b++){var o=m[b-15],p=m[b-2],q=i[0],s=i[4],t=i[7]+(r(s,6)^r(s,11)^r(s,25))+(s&i[5]^~s&i[6])+j[b]+(m[b]=b<16?m[b]:m[b-16]+(r(o,7)^r(o,18)^o>>>3)+m[b-7]+(r(p,17)^r(p,19)^p>>>10)|0),u=(r(q,2)^r(q,13)^r(q,22))+(q&i[1]^q&i[2]^i[1]&i[2]);i=[t+u|0].concat(i),i[4]=i[4]+t|0}for(b=0;b<8;b++)i[b]=i[b]+n[b]|0}for(b=0;b<8;b++)for(c=3;c+1;c--){var v=i[b]>>8*c&255;f+=(v<16?0:"")+v.toString(16)}return f}
+var GATE_HASH="8d7001c0c17bdc1b9ee58f8b1ce2e8defc510180abc83e1c63a992512755f5a4";
+function gateOpen(){var g=document.getElementById('gate');g.style.transition='opacity .35s';g.style.opacity='0';setTimeout(function(){g.style.display='none'},360);try{sessionStorage.setItem('cr_bain_ok','1')}catch(e){}}
+function gateTry(){var v=document.getElementById('gatePass').value;if(sha256(v)===GATE_HASH){gateOpen()}else{var e=document.getElementById('gateErr');e.textContent='Senha incorreta. Tente novamente.';var c=document.getElementById('gateCard');c.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:260});document.getElementById('gatePass').value=''}}
+try{if(sessionStorage.getItem('cr_bain_ok')==='1'){document.getElementById('gate').style.display='none'}}catch(e){}
+window.addEventListener('load',function(){var p=document.getElementById('gatePass');if(p)p.focus()});
+</script>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">🥥 COCO ROCK × BAIN</span>
+    <a href="#estudo">O Estudo</a>
+    <a href="#numeros">Números</a>
+    <a href="#lista">A Lista BR</a>
+    <a href="#modelo">O Modelo</a>
+    <a href="#tendencias">6 Vetores</a>
+    <a href="#equity">Brand Equity</a>
+    <a href="#diagnostico">Diagnóstico</a>
+    <a href="#plays">Plays GTM</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Bain &amp; Company · Insurgent Brands Brasil 2026 · Palestra 09/06/2026</div>
+    <h1>O que faz uma marca insurgente — e como a Coco Rock entra na 1ª lista do Brasil</h1>
+    <p class="sub">Tradução estratégica da 10ª edição global do estudo da Bain (1ª no Brasil) para o go-to-market da Coco Rock: onde já jogamos no modelo, onde está o gap, e os movimentos que transformam um snack de coco numa marca insurgente.</p>
+    <div class="hero-meta">
+      <span class="chip">113 marcas insurgentes (global)</span>
+      <span class="chip">+50 marcas mapeadas no Brasil</span>
+      <span class="chip">~36% do crescimento do FMCG em 2025</span>
+      <span class="chip">&lt; 2% de market share</span>
+    </div>
+  </div>
+</header>
+
+<!-- O ESTUDO -->
+<section id="estudo">
+  <div class="wrap">
+    <div class="klabel">Bloco 1 — Entendendo o estudo</div>
+    <h2 class="sec">O que a Bain chama de "marca insurgente"</h2>
+    <p class="lead">Marcas dinâmicas, com visão clara e missão empreendedora, comprometidas em resolver uma necessidade não atendida do consumidor — e que crescem muito acima da sua categoria, conquistando o consumidor de forma consistente.</p>
+
+    <div class="grid g3">
+      <div class="card">
+        <h3>📐 Critério de seleção</h3>
+        <p style="font-size:13.5px;color:var(--cinza)">No modelo global, uma insurgente precisa atingir um patamar mínimo de receita e <b>crescer múltiplas vezes acima do ritmo da categoria</b> ao longo de ~5 anos. Não basta vender: tem que <b>desbancar a média do segmento</b> de forma sustentada.</p>
+        <div class="pill-list"><span>Receita relevante</span><span>Crescimento &gt; categoria</span><span>Consistência</span><span>Necessidade não atendida</span></div>
+      </div>
+      <div class="card">
+        <h3>🌍 10 anos de modelo, 1ª vez no Brasil</h3>
+        <p style="font-size:13.5px;color:var(--cinza)">O estudo roda globalmente há mais de uma década e já mapeou <b>+400 marcas</b>. Em 2026 chega ao Brasil pela 1ª vez, já identificando <b>mais de 50 marcas</b> que cresceram substancialmente acima de suas categorias.</p>
+        <div class="pill-list"><span>10ª edição global</span><span>+400 marcas</span><span>Estreia BR 2026</span></div>
+      </div>
+      <div class="card">
+        <h3>🍫 Categorias da lista BR</h3>
+        <p style="font-size:13.5px;color:var(--cinza)">A 1ª lista brasileira cobre cinco frentes do grande consumo. A Coco Rock disputa em <b>Alimentos</b> — com pontes naturais para <b>Nutrição/Suplementos</b> (fibra/funcional).</p>
+        <div class="pill-list"><span>Alimentos</span><span>Bebidas alcoólicas</span><span>Bebidas não alcoólicas</span><span>Cuidados pessoais</span><span>Nutrição / Suplementos</span></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:22px">
+      <b>Por que isso importa para a Coco Rock agora:</b> a tese da Bain é que as insurgentes capturam crescimento desproporcional não por terem mais dinheiro, mas por <b>centralidade no cliente</b> e <b>comunidade</b> — exatamente os dois eixos onde a Coco Rock decidiu apostar ("marca antes de produto" + comunidade de corrida). O estudo dá o vocabulário e o benchmark para acelerar essa aposta.
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section id="numeros">
+  <div class="wrap">
+    <div class="klabel">Bloco 2 — O tamanho do fenômeno</div>
+    <h2 class="sec">As insurgentes capturam crescimento muito acima do seu tamanho</h2>
+    <p class="lead">O choque do estudo: marcas que somam menos de 2% de participação de mercado abocanham mais de um terço de todo o crescimento do grande consumo. O "pequeno" virou o motor do setor.</p>
+
+    <div class="grid g4">
+      <div class="stat"><div class="bar"></div><div class="big">113</div><div class="lbl">marcas insurgentes na lista global 2026 (31 estreantes)</div><div class="src">Bain &amp; Company, 2026</div></div>
+      <div class="stat"><div class="bar"></div><div class="big">~36%</div><div class="lbl">do crescimento do FMCG (canais NielsenIQ) capturado por insurgentes em 2025</div><div class="src">vs. ~23% em 2024</div></div>
+      <div class="stat"><div class="bar red"></div><div class="big red">&lt;2%</div><div class="lbl">de market share total — o crescimento é desproporcional ao tamanho</div><div class="src">Bain &amp; Company, 2026</div></div>
+      <div class="stat"><div class="bar"></div><div class="big">+50</div><div class="lbl">marcas insurgentes mapeadas no Brasil na estreia do estudo</div><div class="src">Bain Brasil, 2026</div></div>
+    </div>
+
+    <div class="twocol" style="margin-top:30px">
+      <div class="card">
+        <h3>Crescimento capturado por insurgentes (FMCG)</h3>
+        <canvas id="chShare" height="210"></canvas>
+        <p class="note">A fatia do crescimento total do setor capturada por marcas insurgentes saltou de ~23% para ~36% em um ano — enquanto a participação de mercado segue abaixo de 2%.</p>
+      </div>
+      <div>
+        <h3 style="font-size:18px;margin-bottom:10px">A leitura para uma challenger como a Coco Rock</h3>
+        <p style="color:var(--cinza);font-size:14.5px;margin-bottom:12px">A janela está aberta: o consumidor está <b>migrando ativamente</b> de marcas grandes para desafiantes com propósito. Isso significa que escala de mídia <b>não</b> é o fator decisivo — proposta, identidade e comunidade são.</p>
+        <p style="color:var(--cinza);font-size:14.5px">Para a Coco Rock, o jogo não é "competir em gôndola com a indústria de snacks", e sim <b>ser escolhida por um motivo</b> (fibra/clean/coco real) por uma base que se identifica com a marca — o caminho que o estudo mostra render crescimento acima da categoria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LISTA BR -->
+<section id="lista">
+  <div class="wrap">
+    <div class="klabel">Bloco 3 — A 1ª lista brasileira</div>
+    <h2 class="sec">As insurgentes do Brasil em 2026 — e onde a Coco Rock se posiciona</h2>
+    <p class="lead">A lista cruza cinco categorias. O padrão comum: marcas que nasceram resolvendo uma tensão real do consumidor (saúde, sabor, identidade) e construíram comunidade antes de escala. A Coco Rock pertence ao mesmo cluster de Alimentos funcionais/saudáveis.</p>
+
+    <div class="grid g3">
+      <div class="card"><h3>🍫 Alimentos</h3><p style="font-size:13px;color:var(--cinza)">Snacks, doces e alimentos funcionais com apelo saudável e sabor elevado. <b>Cluster da Coco Rock.</b></p><div class="pill-list"><span>Bold</span><span>Cacow</span><span>Mãe Terra-like</span><span>snacks funcionais</span></div></div>
+      <div class="card"><h3>🍺 Bebidas alcoólicas</h3><p style="font-size:13px;color:var(--cinza)">Cervejas, destilados e RTDs de nicho com forte identidade e tom de voz próprio.</p></div>
+      <div class="card"><h3>🥤 Bebidas não alcoólicas</h3><p style="font-size:13px;color:var(--cinza)">Funcionais, energéticos e bebidas "boost" — onde longevidade e performance lideram.</p><div class="pill-list"><span>Baly</span></div></div>
+      <div class="card"><h3>💄 Cuidados pessoais</h3><p style="font-size:13px;color:var(--cinza)">Democratização da beleza: eficácia e ingredientes a preços acessíveis.</p><div class="pill-list"><span>Sallve</span><span>Boca Rosa</span><span>WePink</span></div></div>
+      <div class="card"><h3>💪 Nutrição / Suplementos</h3><p style="font-size:13px;color:var(--cinza)">Proteína, pré/probióticos e fibras — a fronteira "boost de performance". <b>Ponte natural da Coco Rock.</b></p><div class="pill-list"><span>Dobro</span><span>Good Vit</span><span>Nutrify-like</span></div></div>
+      <div class="card" style="background:linear-gradient(135deg,#f4f7e9,#fff);border:2px solid var(--verde)"><h3>🥥 Onde entra a Coco Rock</h3><p style="font-size:13px;color:var(--cinza)">Alimento <b>clean &amp; natural</b> (coco real, sem fritura) + <b>boost de fibra</b> + <b>sabores elevados</b> (cacau, café, gengibre). Cruza 3 dos 6 vetores da Bain.</p></div>
+    </div>
+    <p class="note">As marcas citadas são exemplos reconhecíveis dos clusters apresentados nos slides da palestra; a lista completa pertence à Bain &amp; Company.</p>
+  </div>
+</section>
+
+<!-- O MODELO -->
+<section id="modelo">
+  <div class="wrap">
+    <div class="klabel">Bloco 4 — O modelo Bain (os pilares)</div>
+    <h2 class="sec">Como as insurgentes vencem: dois motores</h2>
+    <p class="lead">A palestra estruturou o "como" em pilares numerados. Clique para explorar cada motor — e como a Coco Rock pode operá-lo.</p>
+
+    <div class="tabs">
+      <div class="tab on" data-tab="p1">1 · Centralidade no cliente</div>
+      <div class="tab" data-tab="p2">2 · Comunidade &amp; influência</div>
+    </div>
+
+    <div class="panel on" id="p1">
+      <div class="twocol">
+        <div>
+          <h3 style="font-size:20px;margin-bottom:8px">Insurgentes refletem tendências-chave do consumidor</h3>
+          <p style="color:var(--cinza);font-size:14.5px;margin-bottom:14px">Toda insurgente "pega uma onda" real de comportamento. A Bain organiza essas ondas num espectro que vai do <b style="color:var(--func)">funcional</b> (o produto resolve algo concreto) ao <b style="color:var(--emo)">emocional</b> (o produto diz quem você é). Marcas fortes ancoram em 1–2 vetores com clareza, sem tentar ser tudo.</p>
+          <div class="callout"><b>Coco Rock:</b> ancorada no funcional (<b>Clean &amp; natural</b> + <b>Boost de fibra</b>) com upside emocional via <b>Comunidade</b> de corrida. O risco é diluir — a recomendação do modelo é <b>escolher e martelar</b> 2 vetores, não 5.</div>
+        </div>
+        <div class="card">
+          <h3>Brand equity em torno do propósito</h3>
+          <p style="font-size:13.5px;color:var(--cinza);margin-bottom:10px">A Bain mostra que insurgentes constroem equity com três alavancas baratas e distintivas:</p>
+          <div class="pill-list"><span>① Propósito claro</span><span>② Packaging distintivo</span><span>③ Tom de voz único</span></div>
+          <p style="font-size:12.5px;color:#9aa389;margin-top:12px">Exemplos da palestra: humor próprio, packaging icônico, campanhas com voz autoral ("USAM LOLA", "REABERTO", "TRUE").</p>
+        </div>
+      </div>
+
+      <div style="margin-top:26px">
+        <div class="axis-head"><span class="f">◀ Funcional</span><span style="color:var(--cinza)">os 6 vetores de tendência</span><span class="e">Emocional ▶</span></div>
+        <div class="trend-row" id="trendRow">
+          <div class="trend fit"><div class="t-ico">⚡</div><h4>Boost de performance</h4><p>Saúde funcional e metabólica: proteína, pré/probióticos, fibras. <b>Coco Rock: fibra do coco.</b></p></div>
+          <div class="trend"><div class="t-ico">🧬</div><h4>Longevidade</h4><p>Bem-estar e longevidade: energia, imunidade, mobilidade.</p></div>
+          <div class="trend fit"><div class="t-ico">🍫</div><h4>Sabores elevados</h4><p>Paladares sofisticados, nostálgicos, indulgentes. <b>Coco Rock: cacau, café, gengibre.</b></p></div>
+          <div class="trend fit"><div class="t-ico">🌿</div><h4>Clean &amp; natural</h4><p>Volta ao "básico": clean label, ingredientes naturais. <b>Coco Rock: coco real, sem fritura.</b></p></div>
+          <div class="trend"><div class="t-ico">💄</div><h4>Democratização da beleza</h4><p>Alta qualidade, eficácia e rotina a preços acessíveis.</p></div>
+          <div class="trend fit"><div class="t-ico">🤝</div><h4>Comunidade</h4><p>Conexão à comunidade online, tendências por redes e influência. <b>Coco Rock: corrida.</b></p></div>
+        </div>
+        <p class="note">Cards verdes = vetores em que a Coco Rock tem direito de jogar. A Coco Rock toca 4 dos 6 — o que é força e risco: foco vence dispersão.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="twocol">
+        <div>
+          <h3 style="font-size:20px;margin-bottom:8px">Consumer-Driven Marketing</h3>
+          <p style="color:var(--cinza);font-size:14.5px;margin-bottom:14px">O 2º motor: criação de comunidades e marketing de influência constroem a marca insurgente. No centro está o <b>marketing dirigido pelo consumidor</b> — o cliente deixa de ser receptor e vira co-construtor da marca. É aqui que a Coco Rock tem a maior alavanca (e o maior gap de execução hoje).</p>
+          <div class="callout"><b>Diagnóstico Coco Rock:</b> a aposta em comunidade de corrida está <b>certa pelo modelo</b>, mas o Instagram (~9k) está <b>sem ritmo</b> e não há YouTube/TikTok. O modelo Bain transforma "ter comunidade" em <b>sistema de marketing</b>.</div>
+        </div>
+        <div class="pillar-grid">
+          <div class="mini"><div class="n">A</div><h4>Marketing de influência</h4><p>Figura central e influente como porta-voz, gerando reconhecimento e experimentação rápidos.</p></div>
+          <div class="mini"><div class="n">B</div><h4>Co-criação</h4><p>Novos produtos desenvolvidos a partir de inputs e feedback dos consumidores.</p></div>
+          <div class="mini"><div class="n">C</div><h4>Construção de comunidade</h4><p>Cultura ao redor da marca com alto engajamento — não só audiência, mas pertencimento.</p></div>
+          <div class="mini"><div class="n">D</div><h4>Ferramentas digitais</h4><p>Mensagens sob medida, relevância por audiência, dados para personalizar.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 VETORES já cobertos em modelo; sessão âncora extra -->
+<section id="tendencias">
+  <div class="wrap">
+    <div class="klabel">Bloco 5 — Posicionamento</div>
+    <h2 class="sec">O território da Coco Rock no espectro funcional ↔ emocional</h2>
+    <p class="lead">Recomendação derivada do modelo: a Coco Rock deve <b>liderar</b> em Clean &amp; natural + Boost (fibra) — a base funcional que justifica a compra — e <b>amplificar</b> via Comunidade (corrida) — a camada emocional que gera recompra e advocacia. Sabores elevados é o vetor de <b>extensão de portfólio</b>, não de entrada.</p>
+    <div class="grid g3">
+      <div class="card"><h3 style="color:var(--func)">🏗️ Lidere aqui (razão de compra)</h3><p style="font-size:13.5px;color:var(--cinza)"><b>Clean &amp; natural + Boost de fibra.</b> "Fibra é a nova proteína" / ângulo GLP-1. É a promessa funcional única do chips de coco real — diferencia de batata frita e de snack ultraprocessado.</p></div>
+      <div class="card"><h3 style="color:var(--emo)">❤️ Amplifique aqui (razão de recompra)</h3><p style="font-size:13.5px;color:var(--cinza)"><b>Comunidade de corrida.</b> O snack vira ritual de quem treina. Aqui mora o LTV: a corrida dá pauta, frequência e influência orgânica que a mídia paga não compra.</p></div>
+      <div class="card"><h3>🔭 Estenda aqui (depois)</h3><p style="font-size:13.5px;color:var(--cinza)"><b>Sabores elevados</b> (cacau, café, gengibre) como linha premium/sazonal — só depois do hero (Chips Original) consolidado. Evita pulverizar SKU antes da hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND EQUITY -->
+<section id="equity">
+  <div class="wrap">
+    <div class="klabel">Bloco 6 — Brand equity barato e distintivo</div>
+    <h2 class="sec">As 3 alavancas de equity — auditadas para a Coco Rock</h2>
+    <p class="lead">O modelo diz que insurgentes constroem marca com propósito, packaging e voz — não com verba. Veja onde a Coco Rock está em cada uma.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>① Propósito</h3>
+        <p style="font-size:13.5px;color:var(--cinza)">Tese "marca antes de produto" + coco real + comunidade. <b>Status:</b> direção certa, mas o propósito precisa virar <b>uma frase</b> que todos repitam.</p>
+        <div style="margin-top:10px"><span class="tag mid">Em construção</span></div>
+      </div>
+      <div class="card">
+        <h3>② Packaging distintivo</h3>
+        <p style="font-size:13.5px;color:var(--cinza)">Paleta verde <b>#91A93E</b> forte (não laranja) + sabores café/cacau/gengibre. <b>Atenção:</b> consolidar grafia "Coco Rock" (sem acento) e versão positiva verde do logo.</p>
+        <div style="margin-top:10px"><span class="tag ok">Ativo forte</span></div>
+      </div>
+      <div class="card">
+        <h3>③ Tom de voz único</h3>
+        <p style="font-size:13.5px;color:var(--cinza)">Maior gap. Sem ritmo editorial no IG, sem voz autoral consistente. <b>Oportunidade:</b> voz de "energia/movimento/coco real" — leve, atlética, sem clichê fitness.</p>
+        <div style="margin-top:10px"><span class="tag gap">Gap aberto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="klabel">Bloco 7 — Diagnóstico de insurgência</div>
+    <h2 class="sec">Quão insurgente é a Coco Rock hoje?</h2>
+    <p class="lead">Autoavaliação contra as dimensões do modelo Bain. Notas são estimativas diagnósticas a partir do material disponível — servem para priorizar, não para auditar.</p>
+
+    <div class="twocol">
+      <div class="card">
+        <canvas id="chRadar" height="300"></canvas>
+        <p class="note">Quanto mais perto da borda, mais alinhado ao playbook insurgente. O "amassado" no eixo Comunidade/Voz e Crescimento mostra onde concentrar energia.</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Dimensão do modelo</th><th>Coco Rock</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Proposta / necessidade não atendida</b><br><span style="color:var(--cinza)">Snack clean + fibra (GLP-1)</span></td><td>75</td><td><span class="tag ok">Forte</span></td></tr>
+            <tr><td><b>Centralidade no cliente / tendência</b><br><span style="color:var(--cinza)">Toca 4 dos 6 vetores</span></td><td>70</td><td><span class="tag ok">Forte</span></td></tr>
+            <tr><td><b>Packaging distintivo</b><br><span style="color:var(--cinza)">Paleta verde própria</span></td><td>65</td><td><span class="tag mid">Bom</span></td></tr>
+            <tr><td><b>Foco no hero SKU</b><br><span style="color:var(--cinza)">Chips de coco como herói</span></td><td>55</td><td><span class="tag mid">A reforçar</span></td></tr>
+            <tr><td><b>Comunidade &amp; influência</b><br><span style="color:var(--cinza)">Aposta certa, execução fraca (IG ~9k s/ ritmo)</span></td><td>45</td><td><span class="tag gap">Gap</span></td></tr>
+            <tr><td><b>Tom de voz único</b><br><span style="color:var(--cinza)">Sem voz editorial consistente</span></td><td>40</td><td><span class="tag gap">Gap</span></td></tr>
+            <tr><td><b>Crescimento acima da categoria</b><br><span style="color:var(--cinza)">Resultado acumulado negativo; deduções 58%</span></td><td>40</td><td><span class="tag gap">Gap</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <b>Síntese:</b> a Coco Rock acerta na <b>proposta</b> e na <b>leitura de tendência</b> (a parte difícil de copiar). Perde no <b>motor 2 (comunidade/voz)</b> e na <b>conversão em crescimento saudável</b> — onde 58% de deduções de receita e a concentração de ~51% em um único cliente (OAK) corroem a tese insurgente. O plano abaixo ataca esses dois flancos.
+    </div>
+  </div>
+</section>
+
+<!-- PLAYS -->
+<section id="plays">
+  <div class="wrap">
+    <div class="klabel">Bloco 8 — Go-to-market</div>
+    <h2 class="sec">6 plays insurgentes para a Coco Rock</h2>
+    <p class="lead">Cada play traduz um princípio Bain numa ação concreta para a estratégia de GTM atual.</p>
+    <div class="grid g2">
+      <div class="play"><div class="h"><span class="num">1</span><h4>Cravar 1 frase de propósito</h4></div><p>Transformar "marca antes de produto" numa promessa de uma linha que cabe no rótulo, no bio do IG e na boca do vendedor. Ex.: "Coco real, energia de verdade — fibra é a nova proteína".</p><div class="why">Princípio Bain: equity nasce de <b>propósito claro</b>, não de verba.</div></div>
+      <div class="play"><div class="h"><span class="num">2</span><h4>Tornar o Chips o herói inegociável</h4></div><p>Concentrar mídia, sampling e gôndola no Chips Original; cacau/café/gengibre viram extensão sazonal. Disciplina de "hero SKU" antes de pulverizar portfólio.</p><div class="why">Princípio Bain: <b>range productivity</b> — foco no herói antes de expandir.</div></div>
+      <div class="play"><div class="h"><span class="num">3</span><h4>Sistematizar a comunidade de corrida</h4></div><p>Calendário de presença em corridas + grupo/clube Coco Rock + brindes de sampling pós-prova. A corrida vira canal de aquisição e conteúdo recorrente, não evento avulso.</p><div class="why">Princípio Bain: <b>construção de comunidade</b> = pertencimento &gt; audiência.</div></div>
+      <div class="play"><div class="h"><span class="num">4</span><h4>Ritmo editorial + tom de voz</h4></div><p>Definir voz (atlética, leve, coco real) e cadência mínima no IG; abrir TikTok com conteúdo de bastidor/treino. Sair do "post quando dá" para um sistema.</p><div class="why">Princípio Bain: <b>tom de voz único</b> + <b>ferramentas digitais</b>.</div></div>
+      <div class="play"><div class="h"><span class="num">5</span><h4>Co-criar com micro-influência atlética</h4></div><p>1–2 porta-vozes corredores de nicho (não macro-celebridade) co-criando sabor/edição limitada. Experimentação rápida e barata, no espírito insurgente.</p><div class="why">Princípio Bain: <b>marketing de influência</b> + <b>co-criação</b>.</div></div>
+      <div class="play"><div class="h"><span class="num">6</span><h4>Desconcentrar canal e sanear deduções</h4></div><p>Reduzir dependência do cluster OAK (~51%) abrindo D2C/assinatura e mid-tier recorrente; atacar os 58% de deduções (revisar bonificações/devoluções) para o crescimento ser saudável.</p><div class="why">Princípio Bain: insurgência real exige <b>crescimento sustentável</b>, não vendido no prejuízo.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="klabel">Bloco 9 — Execução</div>
+    <h2 class="sec">Roadmap 90 dias para insurgência</h2>
+    <p class="lead">Sequência sugerida — primeiro a fundação de marca (barata e rápida), depois o motor de comunidade, depois a saúde financeira do crescimento.</p>
+    <div class="road">
+      <div class="phase">
+        <span class="when">Dias 0–30 · Fundação</span>
+        <ul>
+          <li>Fechar frase de propósito + manifesto de 1 página</li>
+          <li>Consolidar identidade: grafia "Coco Rock", logo positivo verde, kit de packaging</li>
+          <li>Eleger o Chips Original como hero oficial</li>
+          <li>Definir guia de tom de voz (3 do/don't)</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="when">Dias 30–60 · Comunidade</span>
+        <ul>
+          <li>Calendário de corridas + protocolo de sampling pós-prova</li>
+          <li>Lançar clube/grupo Coco Rock Run</li>
+          <li>Ritmo editorial IG (3x/semana) + abrir TikTok</li>
+          <li>Selecionar 1–2 micro-influenciadores corredores</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <span class="when">Dias 60–90 · Crescimento saudável</span>
+        <ul>
+          <li>Piloto D2C/assinatura para desconcentrar OAK</li>
+          <li>Revisão de deduções de receita (meta: &lt;40%)</li>
+          <li>Edição limitada co-criada (cacau ou café)</li>
+          <li>Dashboard de KPIs insurgentes (share de crescimento, engajamento, recompra)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Métricas-norte do modelo Bain adaptadas: crescimento vs. categoria · engajamento de comunidade · % de receita fora do canal âncora · taxa de recompra.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Fontes:</b> Palestra Bain &amp; Company — Insurgent Brands Brasil 2026 (09/06/2026, fotos em <i>Estudo Bain</i>) ·
+    <a href="https://www.bain.com/pt-br/insights/insurgent-brands-brasil-2026" target="_blank">Bain — Insurgent Brands Brasil 2026</a> ·
+    <a href="https://www.bain.com/insights/how-insurgent-brands-are-rewriting-the-growth-playbook/" target="_blank">Bain — Rewriting the Growth Playbook</a> ·
+    <a href="https://www.bain.com/about/media-center/press-releases/2026/brands-to-watch-bain--company-unveils-its-10th-annual-insurgent-brands-list/" target="_blank">Bain — 10th Annual Insurgent Brands List (press release)</a>.</p>
+    <p style="margin-top:10px;color:#9aa389">Dados internos da Coco Rock (faturamento, deduções, concentração OAK, base de clientes) e notas de diagnóstico são estimativas estratégicas para priorização. Estudo construído para uso interno da Coco Rock · 09/06/2026.</p>
+  </div>
+</footer>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById(t.dataset.tab).classList.add('on');
+  });
+});
+
+const verde='#91A93E', verdeEsc='#6E832E', bain='#CC0000', cinza='#5a6552';
+
+// Share chart
+new Chart(document.getElementById('chShare'),{
+  type:'bar',
+  data:{labels:['2024','2025'],datasets:[
+    {label:'% do crescimento FMCG capturado por insurgentes',data:[23,36],backgroundColor:[verde,verdeEsc],borderRadius:8,barPercentage:.55},
+  ]},
+  options:{animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'% do crescimento do setor'}}},
+    scales:{y:{beginAtZero:true,max:40,ticks:{callback:v=>v+'%'}}}}
+});
+
+// Radar
+new Chart(document.getElementById('chRadar'),{
+  type:'radar',
+  data:{labels:['Proposta /\nnec. não atendida','Centralidade\nno cliente','Packaging\ndistintivo','Foco no\nhero SKU','Comunidade\n& influência','Tom de\nvoz','Crescimento\n> categoria'],
+    datasets:[{label:'Coco Rock hoje',data:[75,70,65,55,45,40,40],
+      backgroundColor:'rgba(145,169,62,.22)',borderColor:verdeEsc,borderWidth:2,pointBackgroundColor:verdeEsc,pointRadius:4},
+      {label:'Padrão insurgente (alvo)',data:[85,85,80,80,85,80,80],
+      backgroundColor:'rgba(204,0,0,.05)',borderColor:bain,borderWidth:1.5,borderDash:[5,4],pointRadius:0}]},
+  options:{animation:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:12}}}},
+    scales:{r:{min:0,max:100,ticks:{stepSize:25,backdropColor:'transparent',color:cinza,font:{size:10}},pointLabels:{font:{size:window.innerWidth<560?9:11},padding:window.innerWidth<560?2:6,color:'#1d2412'},grid:{color:'#e7ead9'},angleLines:{color:'#e7ead9'}}}}
+});
+</script>
+</body>
+</html>
